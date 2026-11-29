@@ -43,6 +43,8 @@ Best held-out loss 8.346755 at `checkpoint-800`, set on 27 September and never a
 | 2900 | 7.397292 | 8.565683 | +1.168391 |
 | 3000 | 7.431602 | 8.562901 | +1.131299 |
 
+![P2 Loss Curve](p2_phi35_loss_curve.png)
+
 The run ends 0.216146 above its own floor, with a gap 3.617 times the one at the selected checkpoint. It spent 73.3% of its steps, and 57.6% of its integrated learning rate, moving away from the checkpoint it would select.
 
 Per-interval details, the scoping of the divergence claim, and two retracted readings are in `DEVLOG_1128_PHI.md`. Two points to note:
