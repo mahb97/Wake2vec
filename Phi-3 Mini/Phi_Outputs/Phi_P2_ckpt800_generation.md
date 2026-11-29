@@ -2,7 +2,7 @@
 
 Nine samples generated 28 November 2026 from the step-800 LoRA adapter, the checkpoint that minimises held-out loss for this phase.
 
-Analysis of these samples is in `ANALYSIS_PHI_P2.md`. This document is the record of what was produced, unedited.
+Analysis of these samples is in `Phi_P2_analysis.md`. This document is the record of what was produced, unedited.
 
 ## Conditions
 
