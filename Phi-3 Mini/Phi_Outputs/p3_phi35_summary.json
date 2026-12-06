@@ -1,0 +1,2017 @@
+{
+  "model": "microsoft/Phi-3.5-mini-instruct",
+  "phase": "P3_morpheme_strong_lambdas",
+  "arm": "textbook (Phi) half of the Phi/Mistral 2x2",
+  "matched_against": "wake2vec_mistral7b_p3_morpheme_strong",
+  "adapter_source": "/content/drive/MyDrive/wake2vec_phi35_p2_lora/full_checkpoints/step_0800",
+  "emb_source": "/content/drive/MyDrive/wake2vec_phi35_p2_lora/embeddings_frozen.pt",
+  "checkpoint": "final",
+  "vocab_size": 76511,
+  "dim": 3072,
+  "base_vocab_freeze_boundary": 32064,
+  "base_model_vocab": 32011,
+  "frozen_injected_wake_rows": 53,
+  "trainable_wake_rows": 44447,
+  "total_wake_tokens_injected": 44500,
+  "new_tokens": 44447,
+  "trust_remote_code": false,
+  "attn_implementation": "sdpa",
+  "hyperparameters": {
+    "lr": 2e-05,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "max_steps": 1000,
+    "batch_size": 1,
+    "grad_accum": 16,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.1,
+    "lora_targets": [
+      "qkv_proj",
+      "gate_up_proj",
+      "down_proj"
+    ],
+    "seq_len": 512,
+    "morph_loss_mode": "cosine",
+    "morph_exclude_strip": true,
+    "morph_movable_only": true,
+    "lambda_morph": 1.0,
+    "lambda_device": 2.0,
+    "device_triplets": 64,
+    "device_margin": 0.2,
+    "lambda_repulsion": 0.05,
+    "lambda_norm": 0.01,
+    "repulsion_threshold": 0.95,
+    "target_norm": 1.1082966327667236,
+    "norm_margin": 0.015417997725307941,
+    "early_stop_patience": 6,
+    "min_group_size": 3
+  },
+  "null_breaker": {
+    "isotropy_delta": {
+      "iso_all_pre": 0.9975056648254395,
+      "iso_all_post": 0.9974565505981445,
+      "iso_base_pre": 0.9983150362968445,
+      "iso_base_post": 0.9983150362968445,
+      "iso_new_pre": 0.9983354806900024,
+      "iso_new_post": 0.998319149017334,
+      "wake_isotropy_delta": -1.633167266845703e-05,
+      "wake_mean_cos_pre": -2.3584016162203625e-05,
+      "wake_mean_cos_post": -2.3433372916770168e-05
+    },
+    "direction_consistency_delta": {
+      "n_groups_paired": 95,
+      "mean_direction_consistency_pre": 0.3979720269378863,
+      "mean_direction_consistency_post": 0.40105879934210525,
+      "mean_delta": 0.003086772404218975,
+      "n_improved": 92,
+      "max_abs_delta": 0.007835566997528076
+    },
+    "permutation_pre": {
+      "label": "PRE (Phi P2 embeddings, no P3 gradient)",
+      "n_pairs": 908,
+      "n_groups": 95,
+      "n_perm": 500,
+      "observed_L_morph": 0.6924647092819214,
+      "observed_consistency": 0.3075352907180786,
+      "null_mean": 0.7011104822158813,
+      "null_sd": 0.0005966568132862449,
+      "excess_over_chance": 0.008645772933959961,
+      "z": -14.490361530175251,
+      "n_groups_below_z3": 9,
+      "pairs_below_z3": 119,
+      "per_group": [
+        {
+          "morpheme": "dif-",
+          "n_pairs": 4,
+          "observed_L": 0.34704092144966125,
+          "observed_consistency": 0.6529591083526611,
+          "null_L": 0.5065733790397644,
+          "excess": 0.15953245759010315,
+          "z": -12.905604362487793
+        },
+        {
+          "morpheme": "suc-",
+          "n_pairs": 8,
+          "observed_L": 0.5573157072067261,
+          "observed_consistency": 0.4426842927932739,
+          "null_L": 0.6506407260894775,
+          "excess": 0.09332501888275146,
+          "z": -12.032785415649414
+        },
+        {
+          "morpheme": "-s'",
+          "n_pairs": 4,
+          "observed_L": 0.40663671493530273,
+          "observed_consistency": 0.5933632850646973,
+          "null_L": 0.5067657232284546,
+          "excess": 0.10012900829315186,
+          "z": -8.300341606140137
+        },
+        {
+          "morpheme": "dis-",
+          "n_pairs": 5,
+          "observed_L": 0.4760085940361023,
+          "observed_consistency": 0.5239914059638977,
+          "null_L": 0.5581637024879456,
+          "excess": 0.08215510845184326,
+          "z": -7.564228057861328
+        },
+        {
+          "morpheme": "-ion",
+          "n_pairs": 27,
+          "observed_L": 0.778179943561554,
+          "observed_consistency": 0.22182005643844604,
+          "null_L": 0.8079997897148132,
+          "excess": 0.029819846153259277,
+          "z": -7.444561958312988
+        },
+        {
+          "morpheme": "bi-",
+          "n_pairs": 15,
+          "observed_L": 0.717444658279419,
+          "observed_consistency": 0.28255534172058105,
+          "null_L": 0.7441436052322388,
+          "excess": 0.026698946952819824,
+          "z": -5.298192977905273
+        },
+        {
+          "morpheme": "com-",
+          "n_pairs": 23,
+          "observed_L": 0.7743045687675476,
+          "observed_consistency": 0.2256954312324524,
+          "null_L": 0.7921680808067322,
+          "excess": 0.01786351203918457,
+          "z": -4.350719928741455
+        },
+        {
+          "morpheme": "de-",
+          "n_pairs": 29,
+          "observed_L": 0.7988916039466858,
+          "observed_consistency": 0.2011083960533142,
+          "null_L": 0.8147729635238647,
+          "excess": 0.015881359577178955,
+          "z": -4.3328776359558105
+        },
+        {
+          "morpheme": "hol-",
+          "n_pairs": 4,
+          "observed_L": 0.458187460899353,
+          "observed_consistency": 0.541812539100647,
+          "null_L": 0.5076266527175903,
+          "excess": 0.049439191818237305,
+          "z": -3.5406033992767334
+        },
+        {
+          "morpheme": "pro-",
+          "n_pairs": 15,
+          "observed_L": 0.728802502155304,
+          "observed_consistency": 0.27119749784469604,
+          "null_L": 0.7439605593681335,
+          "excess": 0.01515805721282959,
+          "z": -2.7121543884277344
+        },
+        {
+          "morpheme": "be-",
+          "n_pairs": 39,
+          "observed_L": 0.8304744362831116,
+          "observed_consistency": 0.16952556371688843,
+          "null_L": 0.8391230702400208,
+          "excess": 0.00864863395690918,
+          "z": -2.575848340988159
+        },
+        {
+          "morpheme": "-ess",
+          "n_pairs": 29,
+          "observed_L": 0.8063899874687195,
+          "observed_consistency": 0.19361001253128052,
+          "null_L": 0.8148019909858704,
+          "excess": 0.008412003517150879,
+          "z": -2.1512186527252197
+        },
+        {
+          "morpheme": "se-",
+          "n_pairs": 22,
+          "observed_L": 0.7780035138130188,
+          "observed_consistency": 0.2219964861869812,
+          "null_L": 0.7875151038169861,
+          "excess": 0.009511590003967285,
+          "z": -2.0409340858459473
+        },
+        {
+          "morpheme": "ex-",
+          "n_pairs": 20,
+          "observed_L": 0.7684645056724548,
+          "observed_consistency": 0.23153549432754517,
+          "null_L": 0.7777476906776428,
+          "excess": 0.009283185005187988,
+          "z": -1.9771552085876465
+        },
+        {
+          "morpheme": "-ette",
+          "n_pairs": 4,
+          "observed_L": 0.48035016655921936,
+          "observed_consistency": 0.519649863243103,
+          "null_L": 0.5059455633163452,
+          "excess": 0.025595396757125854,
+          "z": -1.8045328855514526
+        },
+        {
+          "morpheme": "-ty",
+          "n_pairs": 19,
+          "observed_L": 0.7634868621826172,
+          "observed_consistency": 0.2365131378173828,
+          "null_L": 0.7722653746604919,
+          "excess": 0.008778512477874756,
+          "z": -1.6723438501358032
+        },
+        {
+          "morpheme": "-ose",
+          "n_pairs": 9,
+          "observed_L": 0.6582289934158325,
+          "observed_consistency": 0.3417710065841675,
+          "null_L": 0.6706202626228333,
+          "excess": 0.012391269207000732,
+          "z": -1.6564061641693115
+        },
+        {
+          "morpheme": "under-",
+          "n_pairs": 5,
+          "observed_L": 0.5409021377563477,
+          "observed_consistency": 0.45909786224365234,
+          "null_L": 0.5584275126457214,
+          "excess": 0.01752537488937378,
+          "z": -1.6024290323257446
+        },
+        {
+          "morpheme": "-en",
+          "n_pairs": 11,
+          "observed_L": 0.6915327310562134,
+          "observed_consistency": 0.3084672689437866,
+          "null_L": 0.7019736170768738,
+          "excess": 0.0104408860206604,
+          "z": -1.4973118305206299
+        },
+        {
+          "morpheme": "col-",
+          "n_pairs": 8,
+          "observed_L": 0.6378961801528931,
+          "observed_consistency": 0.36210381984710693,
+          "null_L": 0.6506310701370239,
+          "excess": 0.01273488998413086,
+          "z": -1.4382445812225342
+        },
+        {
+          "morpheme": "-ling",
+          "n_pairs": 7,
+          "observed_L": 0.61221843957901,
+          "observed_consistency": 0.38778156042099,
+          "null_L": 0.6264041662216187,
+          "excess": 0.014185726642608643,
+          "z": -1.4292455911636353
+        },
+        {
+          "morpheme": "-al",
+          "n_pairs": 17,
+          "observed_L": 0.7522494792938232,
+          "observed_consistency": 0.24775052070617676,
+          "null_L": 0.759535551071167,
+          "excess": 0.00728607177734375,
+          "z": -1.3895392417907715
+        },
+        {
+          "morpheme": "-ped",
+          "n_pairs": 8,
+          "observed_L": 0.6394080519676208,
+          "observed_consistency": 0.36059194803237915,
+          "null_L": 0.6507934331893921,
+          "excess": 0.01138538122177124,
+          "z": -1.3116341829299927
+        },
+        {
+          "morpheme": "-ate",
+          "n_pairs": 7,
+          "observed_L": 0.6155110001564026,
+          "observed_consistency": 0.3844889998435974,
+          "null_L": 0.6268712878227234,
+          "excess": 0.0113602876663208,
+          "z": -1.191833734512329
+        },
+        {
+          "morpheme": "-sy",
+          "n_pairs": 8,
+          "observed_L": 0.6404460072517395,
+          "observed_consistency": 0.3595539927482605,
+          "null_L": 0.6503551602363586,
+          "excess": 0.00990915298461914,
+          "z": -1.1846189498901367
+        },
+        {
+          "morpheme": "-x",
+          "n_pairs": 7,
+          "observed_L": 0.6171404123306274,
+          "observed_consistency": 0.38285958766937256,
+          "null_L": 0.6271241903305054,
+          "excess": 0.00998377799987793,
+          "z": -1.1712429523468018
+        },
+        {
+          "morpheme": "-le",
+          "n_pairs": 16,
+          "observed_L": 0.7457295656204224,
+          "observed_consistency": 0.25427043437957764,
+          "null_L": 0.7516435384750366,
+          "excess": 0.005913972854614258,
+          "z": -1.1212921142578125
+        },
+        {
+          "morpheme": "-end",
+          "n_pairs": 3,
+          "observed_L": 0.4138064384460449,
+          "observed_consistency": 0.5861935615539551,
+          "null_L": 0.42971497774124146,
+          "excess": 0.015908539295196533,
+          "z": -1.0299954414367676
+        },
+        {
+          "morpheme": "-ial",
+          "n_pairs": 3,
+          "observed_L": 0.4137447774410248,
+          "observed_consistency": 0.5862551927566528,
+          "null_L": 0.4309154748916626,
+          "excess": 0.017170697450637817,
+          "z": -1.0259743928909302
+        },
+        {
+          "morpheme": "out-",
+          "n_pairs": 4,
+          "observed_L": 0.49335965514183044,
+          "observed_consistency": 0.5066403150558472,
+          "null_L": 0.5056025981903076,
+          "excess": 0.012242943048477173,
+          "z": -0.9365701675415039
+        },
+        {
+          "morpheme": "-ible",
+          "n_pairs": 3,
+          "observed_L": 0.41560888290405273,
+          "observed_consistency": 0.5843911170959473,
+          "null_L": 0.4306003451347351,
+          "excess": 0.014991462230682373,
+          "z": -0.8976362347602844
+        },
+        {
+          "morpheme": "re-",
+          "n_pairs": 43,
+          "observed_L": 0.8440566658973694,
+          "observed_consistency": 0.15594333410263062,
+          "null_L": 0.8467704057693481,
+          "excess": 0.0027137398719787598,
+          "z": -0.8696931600570679
+        },
+        {
+          "morpheme": "en-",
+          "n_pairs": 13,
+          "observed_L": 0.720012903213501,
+          "observed_consistency": 0.279987096786499,
+          "null_L": 0.7252886295318604,
+          "excess": 0.005275726318359375,
+          "z": -0.8393052220344543
+        },
+        {
+          "morpheme": "-ious",
+          "n_pairs": 10,
+          "observed_L": 0.6813737750053406,
+          "observed_consistency": 0.3186262249946594,
+          "null_L": 0.6874217391014099,
+          "excess": 0.006047964096069336,
+          "z": -0.8390706777572632
+        },
+        {
+          "morpheme": "-pen",
+          "n_pairs": 6,
+          "observed_L": 0.5875742435455322,
+          "observed_consistency": 0.4124257564544678,
+          "null_L": 0.5962477922439575,
+          "excess": 0.008673548698425293,
+          "z": -0.7298942804336548
+        },
+        {
+          "morpheme": "-most",
+          "n_pairs": 6,
+          "observed_L": 0.5889832377433777,
+          "observed_consistency": 0.4110167622566223,
+          "null_L": 0.5964661240577698,
+          "excess": 0.00748288631439209,
+          "z": -0.6823254823684692
+        },
+        {
+          "morpheme": "-ive",
+          "n_pairs": 7,
+          "observed_L": 0.6205978393554688,
+          "observed_consistency": 0.37940216064453125,
+          "null_L": 0.6271822452545166,
+          "excess": 0.0065844058990478516,
+          "z": -0.6808802485466003
+        },
+        {
+          "morpheme": "over-",
+          "n_pairs": 4,
+          "observed_L": 0.49811431765556335,
+          "observed_consistency": 0.5018856525421143,
+          "null_L": 0.5062340497970581,
+          "excess": 0.008119732141494751,
+          "z": -0.6726731657981873
+        },
+        {
+          "morpheme": "pur-",
+          "n_pairs": 4,
+          "observed_L": 0.4973326325416565,
+          "observed_consistency": 0.5026673674583435,
+          "null_L": 0.5060452818870544,
+          "excess": 0.00871264934539795,
+          "z": -0.6346591114997864
+        },
+        {
+          "morpheme": "-th",
+          "n_pairs": 17,
+          "observed_L": 0.755600094795227,
+          "observed_consistency": 0.24439990520477295,
+          "null_L": 0.7588616609573364,
+          "excess": 0.003261566162109375,
+          "z": -0.6334069967269897
+        },
+        {
+          "morpheme": "sub-",
+          "n_pairs": 4,
+          "observed_L": 0.49797940254211426,
+          "observed_consistency": 0.5020205974578857,
+          "null_L": 0.5062823295593262,
+          "excess": 0.008302927017211914,
+          "z": -0.5988726019859314
+        },
+        {
+          "morpheme": "-our",
+          "n_pairs": 3,
+          "observed_L": 0.419374942779541,
+          "observed_consistency": 0.580625057220459,
+          "null_L": 0.4297967553138733,
+          "excess": 0.010421812534332275,
+          "z": -0.5926451086997986
+        },
+        {
+          "morpheme": "-im",
+          "n_pairs": 3,
+          "observed_L": 0.4205203950405121,
+          "observed_consistency": 0.5794795751571655,
+          "null_L": 0.4306020736694336,
+          "excess": 0.010081678628921509,
+          "z": -0.5862232446670532
+        },
+        {
+          "morpheme": "prop-",
+          "n_pairs": 3,
+          "observed_L": 0.41837310791015625,
+          "observed_consistency": 0.5816268920898438,
+          "null_L": 0.4299868643283844,
+          "excess": 0.01161375641822815,
+          "z": -0.5829786062240601
+        },
+        {
+          "morpheme": "di-",
+          "n_pairs": 19,
+          "observed_L": 0.769447922706604,
+          "observed_consistency": 0.230552077293396,
+          "null_L": 0.7721904516220093,
+          "excess": 0.0027425289154052734,
+          "z": -0.5773434638977051
+        },
+        {
+          "morpheme": "super-",
+          "n_pairs": 3,
+          "observed_L": 0.42073550820350647,
+          "observed_consistency": 0.5792645215988159,
+          "null_L": 0.42994678020477295,
+          "excess": 0.00921127200126648,
+          "z": -0.5387634634971619
+        },
+        {
+          "morpheme": "an-",
+          "n_pairs": 9,
+          "observed_L": 0.6661672592163086,
+          "observed_consistency": 0.3338327407836914,
+          "null_L": 0.6700614094734192,
+          "excess": 0.0038941502571105957,
+          "z": -0.5167035460472107
+        },
+        {
+          "morpheme": "-id",
+          "n_pairs": 3,
+          "observed_L": 0.42189815640449524,
+          "observed_consistency": 0.5781018733978271,
+          "null_L": 0.429900199174881,
+          "excess": 0.008002042770385742,
+          "z": -0.5049214959144592
+        },
+        {
+          "morpheme": "sup-",
+          "n_pairs": 5,
+          "observed_L": 0.5518662333488464,
+          "observed_consistency": 0.44813376665115356,
+          "null_L": 0.5582041144371033,
+          "excess": 0.006337881088256836,
+          "z": -0.5015512108802795
+        },
+        {
+          "morpheme": "ob-",
+          "n_pairs": 7,
+          "observed_L": 0.6225128769874573,
+          "observed_consistency": 0.3774871230125427,
+          "null_L": 0.6270063519477844,
+          "excess": 0.0044934749603271484,
+          "z": -0.49143028259277344
+        },
+        {
+          "morpheme": "-ness",
+          "n_pairs": 17,
+          "observed_L": 0.7565927505493164,
+          "observed_consistency": 0.2434072494506836,
+          "null_L": 0.7591225504875183,
+          "excess": 0.0025297999382019043,
+          "z": -0.4835573136806488
+        },
+        {
+          "morpheme": "uni-",
+          "n_pairs": 3,
+          "observed_L": 0.4219185411930084,
+          "observed_consistency": 0.578081488609314,
+          "null_L": 0.43086498975753784,
+          "excess": 0.008946448564529419,
+          "z": -0.48044389486312866
+        },
+        {
+          "morpheme": "-some",
+          "n_pairs": 5,
+          "observed_L": 0.5527107119560242,
+          "observed_consistency": 0.44728928804397583,
+          "null_L": 0.5582022666931152,
+          "excess": 0.0054915547370910645,
+          "z": -0.46361494064331055
+        },
+        {
+          "morpheme": "-man",
+          "n_pairs": 4,
+          "observed_L": 0.5001530647277832,
+          "observed_consistency": 0.4998469352722168,
+          "null_L": 0.50663822889328,
+          "excess": 0.006485164165496826,
+          "z": -0.44883471727371216
+        },
+        {
+          "morpheme": "-able",
+          "n_pairs": 4,
+          "observed_L": 0.501255214214325,
+          "observed_consistency": 0.49874478578567505,
+          "null_L": 0.5070647597312927,
+          "excess": 0.0058095455169677734,
+          "z": -0.4246633052825928
+        },
+        {
+          "morpheme": "all-",
+          "n_pairs": 12,
+          "observed_L": 0.711348831653595,
+          "observed_consistency": 0.28865116834640503,
+          "null_L": 0.7140623927116394,
+          "excess": 0.0027135610580444336,
+          "z": -0.4125169813632965
+        },
+        {
+          "morpheme": "-gen",
+          "n_pairs": 3,
+          "observed_L": 0.4245133101940155,
+          "observed_consistency": 0.5754866600036621,
+          "null_L": 0.43118536472320557,
+          "excess": 0.0066720545291900635,
+          "z": -0.39544859528541565
+        },
+        {
+          "morpheme": "-mer",
+          "n_pairs": 3,
+          "observed_L": 0.4245274066925049,
+          "observed_consistency": 0.5754725933074951,
+          "null_L": 0.4305734634399414,
+          "excess": 0.0060460567474365234,
+          "z": -0.39031097292900085
+        },
+        {
+          "morpheme": "-ster",
+          "n_pairs": 4,
+          "observed_L": 0.5006555318832397,
+          "observed_consistency": 0.49934446811676025,
+          "null_L": 0.5059932470321655,
+          "excess": 0.005337715148925781,
+          "z": -0.3826637864112854
+        },
+        {
+          "morpheme": "-ule",
+          "n_pairs": 3,
+          "observed_L": 0.4241294860839844,
+          "observed_consistency": 0.5758705139160156,
+          "null_L": 0.42970219254493713,
+          "excess": 0.005572706460952759,
+          "z": -0.3488113582134247
+        },
+        {
+          "morpheme": "-ation",
+          "n_pairs": 7,
+          "observed_L": 0.6239094138145447,
+          "observed_consistency": 0.3760905861854553,
+          "null_L": 0.6267257332801819,
+          "excess": 0.002816319465637207,
+          "z": -0.33260056376457214
+        },
+        {
+          "morpheme": "-ism",
+          "n_pairs": 10,
+          "observed_L": 0.6849344968795776,
+          "observed_consistency": 0.31506550312042236,
+          "null_L": 0.6871009469032288,
+          "excess": 0.002166450023651123,
+          "z": -0.31865301728248596
+        },
+        {
+          "morpheme": "-gon",
+          "n_pairs": 4,
+          "observed_L": 0.5018560886383057,
+          "observed_consistency": 0.49814391136169434,
+          "null_L": 0.5064847469329834,
+          "excess": 0.004628658294677734,
+          "z": -0.3172661364078522
+        },
+        {
+          "morpheme": "-il",
+          "n_pairs": 5,
+          "observed_L": 0.5554421544075012,
+          "observed_consistency": 0.4445578455924988,
+          "null_L": 0.559127688407898,
+          "excess": 0.0036855340003967285,
+          "z": -0.30731335282325745
+        },
+        {
+          "morpheme": "in-",
+          "n_pairs": 27,
+          "observed_L": 0.8065122961997986,
+          "observed_consistency": 0.19348770380020142,
+          "null_L": 0.8076847195625305,
+          "excess": 0.0011724233627319336,
+          "z": -0.2963794767856598
+        },
+        {
+          "morpheme": "-ory",
+          "n_pairs": 9,
+          "observed_L": 0.6690042018890381,
+          "observed_consistency": 0.3309957981109619,
+          "null_L": 0.6713513135910034,
+          "excess": 0.002347111701965332,
+          "z": -0.2955101430416107
+        },
+        {
+          "morpheme": "-ier",
+          "n_pairs": 8,
+          "observed_L": 0.6480005383491516,
+          "observed_consistency": 0.3519994616508484,
+          "null_L": 0.6503426432609558,
+          "excess": 0.0023421049118041992,
+          "z": -0.2869522273540497
+        },
+        {
+          "morpheme": "sur-",
+          "n_pairs": 3,
+          "observed_L": 0.4260161221027374,
+          "observed_consistency": 0.573983907699585,
+          "null_L": 0.43040379881858826,
+          "excess": 0.00438767671585083,
+          "z": -0.2703140676021576
+        },
+        {
+          "morpheme": "self-",
+          "n_pairs": 3,
+          "observed_L": 0.42483440041542053,
+          "observed_consistency": 0.5751656293869019,
+          "null_L": 0.42885252833366394,
+          "excess": 0.004018127918243408,
+          "z": -0.23893679678440094
+        },
+        {
+          "morpheme": "em-",
+          "n_pairs": 8,
+          "observed_L": 0.6487802863121033,
+          "observed_consistency": 0.35121971368789673,
+          "null_L": 0.6504889726638794,
+          "excess": 0.001708686351776123,
+          "z": -0.21768206357955933
+        },
+        {
+          "morpheme": "-ity",
+          "n_pairs": 10,
+          "observed_L": 0.6857406497001648,
+          "observed_consistency": 0.3142593502998352,
+          "null_L": 0.6872065663337708,
+          "excess": 0.001465916633605957,
+          "z": -0.19159677624702454
+        },
+        {
+          "morpheme": "-less",
+          "n_pairs": 5,
+          "observed_L": 0.5560896992683411,
+          "observed_consistency": 0.44391030073165894,
+          "null_L": 0.5582376718521118,
+          "excess": 0.002147972583770752,
+          "z": -0.18167172372341156
+        },
+        {
+          "morpheme": "-in",
+          "n_pairs": 9,
+          "observed_L": 0.6692569851875305,
+          "observed_consistency": 0.3307430148124695,
+          "null_L": 0.6706090569496155,
+          "excess": 0.001352071762084961,
+          "z": -0.17701977491378784
+        },
+        {
+          "morpheme": "-ant",
+          "n_pairs": 4,
+          "observed_L": 0.5057709217071533,
+          "observed_consistency": 0.4942290782928467,
+          "null_L": 0.5065714716911316,
+          "excess": 0.0008005499839782715,
+          "z": -0.05352773517370224
+        },
+        {
+          "morpheme": "-eth",
+          "n_pairs": 5,
+          "observed_L": 0.558212399482727,
+          "observed_consistency": 0.44178760051727295,
+          "null_L": 0.558666467666626,
+          "excess": 0.0004540681838989258,
+          "z": -0.03771739453077316
+        },
+        {
+          "morpheme": "-ile",
+          "n_pairs": 3,
+          "observed_L": 0.43001675605773926,
+          "observed_consistency": 0.5699832439422607,
+          "null_L": 0.4299841523170471,
+          "excess": -3.260374069213867e-05,
+          "z": 0.0019566244445741177
+        },
+        {
+          "morpheme": "-ics",
+          "n_pairs": 5,
+          "observed_L": 0.5593293905258179,
+          "observed_consistency": 0.44067060947418213,
+          "null_L": 0.5590348243713379,
+          "excess": -0.00029456615447998047,
+          "z": 0.0254021268337965
+        },
+        {
+          "morpheme": "-ane",
+          "n_pairs": 4,
+          "observed_L": 0.5068314075469971,
+          "observed_consistency": 0.49316859245300293,
+          "null_L": 0.5061993598937988,
+          "excess": -0.0006320476531982422,
+          "z": 0.04228240251541138
+        },
+        {
+          "morpheme": "-ic",
+          "n_pairs": 7,
+          "observed_L": 0.6274020075798035,
+          "observed_consistency": 0.37259799242019653,
+          "null_L": 0.6268437504768372,
+          "excess": -0.0005582571029663086,
+          "z": 0.06126478314399719
+        },
+        {
+          "morpheme": "-ome",
+          "n_pairs": 9,
+          "observed_L": 0.6711387634277344,
+          "observed_consistency": 0.3288612365722656,
+          "null_L": 0.6704152822494507,
+          "excess": -0.0007234811782836914,
+          "z": 0.08741133660078049
+        },
+        {
+          "morpheme": "-or",
+          "n_pairs": 11,
+          "observed_L": 0.7026577591896057,
+          "observed_consistency": 0.2973422408103943,
+          "null_L": 0.7017775774002075,
+          "excess": -0.0008801817893981934,
+          "z": 0.13619676232337952
+        },
+        {
+          "morpheme": "mis-",
+          "n_pairs": 13,
+          "observed_L": 0.7264719009399414,
+          "observed_consistency": 0.2735280990600586,
+          "null_L": 0.7256081700325012,
+          "excess": -0.0008637309074401855,
+          "z": 0.14677277207374573
+        },
+        {
+          "morpheme": "mid-",
+          "n_pairs": 4,
+          "observed_L": 0.5081614851951599,
+          "observed_consistency": 0.4918385148048401,
+          "null_L": 0.5056127309799194,
+          "excess": -0.0025487542152404785,
+          "z": 0.1765843778848648
+        },
+        {
+          "morpheme": "-ous",
+          "n_pairs": 23,
+          "observed_L": 0.7931350469589233,
+          "observed_consistency": 0.20686495304107666,
+          "null_L": 0.7923048734664917,
+          "excess": -0.0008301734924316406,
+          "z": 0.18524713814258575
+        },
+        {
+          "morpheme": "-ice",
+          "n_pairs": 4,
+          "observed_L": 0.5109094977378845,
+          "observed_consistency": 0.4890905022621155,
+          "null_L": 0.5073345303535461,
+          "excess": -0.003574967384338379,
+          "z": 0.22445131838321686
+        },
+        {
+          "morpheme": "pre-",
+          "n_pairs": 8,
+          "observed_L": 0.6528757810592651,
+          "observed_consistency": 0.34712421894073486,
+          "null_L": 0.6508012413978577,
+          "excess": -0.0020745396614074707,
+          "z": 0.25290048122406006
+        },
+        {
+          "morpheme": "-ment",
+          "n_pairs": 10,
+          "observed_L": 0.6896017789840698,
+          "observed_consistency": 0.3103982210159302,
+          "null_L": 0.6875221729278564,
+          "excess": -0.002079606056213379,
+          "z": 0.278964638710022
+        },
+        {
+          "morpheme": "-ence",
+          "n_pairs": 7,
+          "observed_L": 0.6304879784584045,
+          "observed_consistency": 0.36951202154159546,
+          "null_L": 0.6266109347343445,
+          "excess": -0.0038770437240600586,
+          "z": 0.46010759472846985
+        },
+        {
+          "morpheme": "un-",
+          "n_pairs": 13,
+          "observed_L": 0.7288215160369873,
+          "observed_consistency": 0.2711784839630127,
+          "null_L": 0.7252683639526367,
+          "excess": -0.003553152084350586,
+          "z": 0.5568408966064453
+        },
+        {
+          "morpheme": "per-",
+          "n_pairs": 9,
+          "observed_L": 0.6755244135856628,
+          "observed_consistency": 0.32447558641433716,
+          "null_L": 0.6703651547431946,
+          "excess": -0.005159258842468262,
+          "z": 0.6470134854316711
+        },
+        {
+          "morpheme": "con-",
+          "n_pairs": 23,
+          "observed_L": 0.7962112426757812,
+          "observed_consistency": 0.20378875732421875,
+          "null_L": 0.792136013507843,
+          "excess": -0.004075229167938232,
+          "z": 0.9443719387054443
+        },
+        {
+          "morpheme": "-ist",
+          "n_pairs": 8,
+          "observed_L": 0.6596351861953735,
+          "observed_consistency": 0.34036481380462646,
+          "null_L": 0.6506912708282471,
+          "excess": -0.008943915367126465,
+          "z": 1.0150079727172852
+        },
+        {
+          "morpheme": "mon-",
+          "n_pairs": 4,
+          "observed_L": 0.5203782320022583,
+          "observed_consistency": 0.4796217679977417,
+          "null_L": 0.506379246711731,
+          "excess": -0.013998985290527344,
+          "z": 1.0334467887878418
+        },
+        {
+          "morpheme": "-ery",
+          "n_pairs": 12,
+          "observed_L": 0.7212028503417969,
+          "observed_consistency": 0.2787971496582031,
+          "null_L": 0.7145853042602539,
+          "excess": -0.006617546081542969,
+          "z": 1.0409494638442993
+        },
+        {
+          "morpheme": "-ade",
+          "n_pairs": 4,
+          "observed_L": 0.5394129157066345,
+          "observed_consistency": 0.4605870842933655,
+          "null_L": 0.5061646103858948,
+          "excess": -0.033248305320739746,
+          "z": 2.2139317989349365
+        }
+      ]
+    },
+    "permutation_post": {
+      "label": "POST (after Phi P3)",
+      "n_pairs": 908,
+      "n_groups": 95,
+      "n_perm": 500,
+      "observed_L_morph": 0.6890860795974731,
+      "observed_consistency": 0.31091392040252686,
+      "null_mean": 0.7009558081626892,
+      "null_sd": 0.0005957481916993856,
+      "excess_over_chance": 0.011869728565216064,
+      "z": -19.92406981774865,
+      "n_groups_below_z3": 12,
+      "pairs_below_z3": 202,
+      "per_group": [
+        {
+          "morpheme": "dif-",
+          "n_pairs": 4,
+          "observed_L": 0.34290504455566406,
+          "observed_consistency": 0.6570949554443359,
+          "null_L": 0.5064876079559326,
+          "excess": 0.16358256340026855,
+          "z": -13.224503517150879
+        },
+        {
+          "morpheme": "suc-",
+          "n_pairs": 8,
+          "observed_L": 0.556603729724884,
+          "observed_consistency": 0.44339627027511597,
+          "null_L": 0.6505342721939087,
+          "excess": 0.09393054246902466,
+          "z": -12.120916366577148
+        },
+        {
+          "morpheme": "-s'",
+          "n_pairs": 4,
+          "observed_L": 0.40539517998695374,
+          "observed_consistency": 0.5946048498153687,
+          "null_L": 0.5067024230957031,
+          "excess": 0.10130724310874939,
+          "z": -8.390068054199219
+        },
+        {
+          "morpheme": "-ion",
+          "n_pairs": 27,
+          "observed_L": 0.7742539048194885,
+          "observed_consistency": 0.22574609518051147,
+          "null_L": 0.807781457901001,
+          "excess": 0.03352755308151245,
+          "z": -8.326709747314453
+        },
+        {
+          "morpheme": "dis-",
+          "n_pairs": 5,
+          "observed_L": 0.4710138440132141,
+          "observed_consistency": 0.5289861559867859,
+          "null_L": 0.5580708384513855,
+          "excess": 0.08705699443817139,
+          "z": -8.006502151489258
+        },
+        {
+          "morpheme": "bi-",
+          "n_pairs": 15,
+          "observed_L": 0.714038074016571,
+          "observed_consistency": 0.28596192598342896,
+          "null_L": 0.7439762949943542,
+          "excess": 0.029938220977783203,
+          "z": -5.92622184753418
+        },
+        {
+          "morpheme": "de-",
+          "n_pairs": 29,
+          "observed_L": 0.794955849647522,
+          "observed_consistency": 0.20504415035247803,
+          "null_L": 0.8145401477813721,
+          "excess": 0.019584298133850098,
+          "z": -5.324169158935547
+        },
+        {
+          "morpheme": "com-",
+          "n_pairs": 23,
+          "observed_L": 0.7718228697776794,
+          "observed_consistency": 0.22817713022232056,
+          "null_L": 0.7919700741767883,
+          "excess": 0.020147204399108887,
+          "z": -4.8921284675598145
+        },
+        {
+          "morpheme": "hol-",
+          "n_pairs": 4,
+          "observed_L": 0.45672935247421265,
+          "observed_consistency": 0.5432706475257874,
+          "null_L": 0.5075421929359436,
+          "excess": 0.05081284046173096,
+          "z": -3.636514663696289
+        },
+        {
+          "morpheme": "-ess",
+          "n_pairs": 29,
+          "observed_L": 0.800999104976654,
+          "observed_consistency": 0.19900089502334595,
+          "null_L": 0.8145668506622314,
+          "excess": 0.013567745685577393,
+          "z": -3.465752124786377
+        },
+        {
+          "morpheme": "be-",
+          "n_pairs": 39,
+          "observed_L": 0.8276318311691284,
+          "observed_consistency": 0.17236816883087158,
+          "null_L": 0.8388609886169434,
+          "excess": 0.011229157447814941,
+          "z": -3.3395791053771973
+        },
+        {
+          "morpheme": "pro-",
+          "n_pairs": 15,
+          "observed_L": 0.7254906892776489,
+          "observed_consistency": 0.2745093107223511,
+          "null_L": 0.7437957525253296,
+          "excess": 0.018305063247680664,
+          "z": -3.2718324661254883
+        },
+        {
+          "morpheme": "ex-",
+          "n_pairs": 20,
+          "observed_L": 0.7641153335571289,
+          "observed_consistency": 0.2358846664428711,
+          "null_L": 0.7775600552558899,
+          "excess": 0.013444721698760986,
+          "z": -2.8595924377441406
+        },
+        {
+          "morpheme": "se-",
+          "n_pairs": 22,
+          "observed_L": 0.7751173377037048,
+          "observed_consistency": 0.22488266229629517,
+          "null_L": 0.7873207926750183,
+          "excess": 0.012203454971313477,
+          "z": -2.6098525524139404
+        },
+        {
+          "morpheme": "-ty",
+          "n_pairs": 19,
+          "observed_L": 0.7595028281211853,
+          "observed_consistency": 0.2404971718788147,
+          "null_L": 0.7720767855644226,
+          "excess": 0.012573957443237305,
+          "z": -2.392599105834961
+        },
+        {
+          "morpheme": "re-",
+          "n_pairs": 43,
+          "observed_L": 0.839296817779541,
+          "observed_consistency": 0.16070318222045898,
+          "null_L": 0.8464926481246948,
+          "excess": 0.007195830345153809,
+          "z": -2.3033533096313477
+        },
+        {
+          "morpheme": "-en",
+          "n_pairs": 11,
+          "observed_L": 0.6858263611793518,
+          "observed_consistency": 0.3141736388206482,
+          "null_L": 0.7018365263938904,
+          "excess": 0.016010165214538574,
+          "z": -2.294603109359741
+        },
+        {
+          "morpheme": "-al",
+          "n_pairs": 17,
+          "observed_L": 0.7486245036125183,
+          "observed_consistency": 0.2513754963874817,
+          "null_L": 0.7593616843223572,
+          "excess": 0.010737180709838867,
+          "z": -2.0410401821136475
+        },
+        {
+          "morpheme": "-ose",
+          "n_pairs": 9,
+          "observed_L": 0.6555199027061462,
+          "observed_consistency": 0.34448009729385376,
+          "null_L": 0.6704967021942139,
+          "excess": 0.014976799488067627,
+          "z": -2.0003087520599365
+        },
+        {
+          "morpheme": "-x",
+          "n_pairs": 7,
+          "observed_L": 0.610279381275177,
+          "observed_consistency": 0.389720618724823,
+          "null_L": 0.6270290613174438,
+          "excess": 0.016749680042266846,
+          "z": -1.960369348526001
+        },
+        {
+          "morpheme": "-sy",
+          "n_pairs": 8,
+          "observed_L": 0.6344454884529114,
+          "observed_consistency": 0.3655545115470886,
+          "null_L": 0.6502337455749512,
+          "excess": 0.015788257122039795,
+          "z": -1.8846502304077148
+        },
+        {
+          "morpheme": "-ette",
+          "n_pairs": 4,
+          "observed_L": 0.4792156517505646,
+          "observed_consistency": 0.5207843780517578,
+          "null_L": 0.5058878064155579,
+          "excess": 0.026672154664993286,
+          "z": -1.878149151802063
+        },
+        {
+          "morpheme": "col-",
+          "n_pairs": 8,
+          "observed_L": 0.6350553035736084,
+          "observed_consistency": 0.3649446964263916,
+          "null_L": 0.6505184769630432,
+          "excess": 0.015463173389434814,
+          "z": -1.7465298175811768
+        },
+        {
+          "morpheme": "-le",
+          "n_pairs": 16,
+          "observed_L": 0.7423701882362366,
+          "observed_consistency": 0.2576298117637634,
+          "null_L": 0.7514753341674805,
+          "excess": 0.009105145931243896,
+          "z": -1.7200437784194946
+        },
+        {
+          "morpheme": "under-",
+          "n_pairs": 5,
+          "observed_L": 0.5402910709381104,
+          "observed_consistency": 0.45970892906188965,
+          "null_L": 0.5583571791648865,
+          "excess": 0.018066108226776123,
+          "z": -1.6512776613235474
+        },
+        {
+          "morpheme": "-ling",
+          "n_pairs": 7,
+          "observed_L": 0.6102728843688965,
+          "observed_consistency": 0.3897271156311035,
+          "null_L": 0.626305103302002,
+          "excess": 0.01603221893310547,
+          "z": -1.6138453483581543
+        },
+        {
+          "morpheme": "-ious",
+          "n_pairs": 10,
+          "observed_L": 0.675795316696167,
+          "observed_consistency": 0.324204683303833,
+          "null_L": 0.6872925758361816,
+          "excess": 0.011497259140014648,
+          "z": -1.5952634811401367
+        },
+        {
+          "morpheme": "-ped",
+          "n_pairs": 8,
+          "observed_L": 0.6376106142997742,
+          "observed_consistency": 0.36238938570022583,
+          "null_L": 0.6506905555725098,
+          "excess": 0.013079941272735596,
+          "z": -1.5041507482528687
+        },
+        {
+          "morpheme": "-ness",
+          "n_pairs": 17,
+          "observed_L": 0.7512989044189453,
+          "observed_consistency": 0.2487010955810547,
+          "null_L": 0.7589616775512695,
+          "excess": 0.007662773132324219,
+          "z": -1.4634778499603271
+        },
+        {
+          "morpheme": "in-",
+          "n_pairs": 27,
+          "observed_L": 0.8020079731941223,
+          "observed_consistency": 0.19799202680587769,
+          "null_L": 0.8074687123298645,
+          "excess": 0.0054607391357421875,
+          "z": -1.37947416305542
+        },
+        {
+          "morpheme": "-ate",
+          "n_pairs": 7,
+          "observed_L": 0.6136414408683777,
+          "observed_consistency": 0.3863585591316223,
+          "null_L": 0.6267816424369812,
+          "excess": 0.013140201568603516,
+          "z": -1.3779277801513672
+        },
+        {
+          "morpheme": "en-",
+          "n_pairs": 13,
+          "observed_L": 0.717071533203125,
+          "observed_consistency": 0.282928466796875,
+          "null_L": 0.7251476049423218,
+          "excess": 0.008076071739196777,
+          "z": -1.2826460599899292
+        },
+        {
+          "morpheme": "-ive",
+          "n_pairs": 7,
+          "observed_L": 0.6154245734214783,
+          "observed_consistency": 0.38457542657852173,
+          "null_L": 0.6270827651023865,
+          "excess": 0.011658191680908203,
+          "z": -1.2039494514465332
+        },
+        {
+          "morpheme": "out-",
+          "n_pairs": 4,
+          "observed_L": 0.4901154637336731,
+          "observed_consistency": 0.5098845362663269,
+          "null_L": 0.5055301785469055,
+          "excess": 0.015414714813232422,
+          "z": -1.1789119243621826
+        },
+        {
+          "morpheme": "-end",
+          "n_pairs": 3,
+          "observed_L": 0.41213855147361755,
+          "observed_consistency": 0.5878614187240601,
+          "null_L": 0.4296565651893616,
+          "excess": 0.01751801371574402,
+          "z": -1.1348152160644531
+        },
+        {
+          "morpheme": "-ial",
+          "n_pairs": 3,
+          "observed_L": 0.41206279397010803,
+          "observed_consistency": 0.5879372358322144,
+          "null_L": 0.43087366223335266,
+          "excess": 0.01881086826324463,
+          "z": -1.122920036315918
+        },
+        {
+          "morpheme": "di-",
+          "n_pairs": 19,
+          "observed_L": 0.7667186856269836,
+          "observed_consistency": 0.23328131437301636,
+          "null_L": 0.772006094455719,
+          "excess": 0.0052874088287353516,
+          "z": -1.1106371879577637
+        },
+        {
+          "morpheme": "an-",
+          "n_pairs": 9,
+          "observed_L": 0.6617715358734131,
+          "observed_consistency": 0.3382284641265869,
+          "null_L": 0.6699480414390564,
+          "excess": 0.00817650556564331,
+          "z": -1.0823454856872559
+        },
+        {
+          "morpheme": "-ible",
+          "n_pairs": 3,
+          "observed_L": 0.41285133361816406,
+          "observed_consistency": 0.5871486663818359,
+          "null_L": 0.43053534626960754,
+          "excess": 0.01768401265144348,
+          "z": -1.0591596364974976
+        },
+        {
+          "morpheme": "-ory",
+          "n_pairs": 9,
+          "observed_L": 0.6629660725593567,
+          "observed_consistency": 0.3370339274406433,
+          "null_L": 0.6712333559989929,
+          "excess": 0.00826728343963623,
+          "z": -1.0407636165618896
+        },
+        {
+          "morpheme": "all-",
+          "n_pairs": 12,
+          "observed_L": 0.7078205943107605,
+          "observed_consistency": 0.2921794056892395,
+          "null_L": 0.7139312624931335,
+          "excess": 0.006110668182373047,
+          "z": -0.9277615547180176
+        },
+        {
+          "morpheme": "-pen",
+          "n_pairs": 6,
+          "observed_L": 0.5853162407875061,
+          "observed_consistency": 0.4146837592124939,
+          "null_L": 0.5961720943450928,
+          "excess": 0.01085585355758667,
+          "z": -0.9131658673286438
+        },
+        {
+          "morpheme": "-ism",
+          "n_pairs": 10,
+          "observed_L": 0.6808710694313049,
+          "observed_consistency": 0.31912893056869507,
+          "null_L": 0.686976969242096,
+          "excess": 0.006105899810791016,
+          "z": -0.8980141282081604
+        },
+        {
+          "morpheme": "over-",
+          "n_pairs": 4,
+          "observed_L": 0.4954724609851837,
+          "observed_consistency": 0.5045275688171387,
+          "null_L": 0.5061675310134888,
+          "excess": 0.010695070028305054,
+          "z": -0.8857575058937073
+        },
+        {
+          "morpheme": "-id",
+          "n_pairs": 3,
+          "observed_L": 0.41611146926879883,
+          "observed_consistency": 0.5838885307312012,
+          "null_L": 0.4298495054244995,
+          "excess": 0.013738036155700684,
+          "z": -0.8668310046195984
+        },
+        {
+          "morpheme": "-th",
+          "n_pairs": 17,
+          "observed_L": 0.7542546391487122,
+          "observed_consistency": 0.24574536085128784,
+          "null_L": 0.758695662021637,
+          "excess": 0.004441022872924805,
+          "z": -0.8606530427932739
+        },
+        {
+          "morpheme": "-most",
+          "n_pairs": 6,
+          "observed_L": 0.5871427059173584,
+          "observed_consistency": 0.4128572940826416,
+          "null_L": 0.5963698625564575,
+          "excess": 0.009227156639099121,
+          "z": -0.8396930694580078
+        },
+        {
+          "morpheme": "-ation",
+          "n_pairs": 7,
+          "observed_L": 0.6195093989372253,
+          "observed_consistency": 0.38049060106277466,
+          "null_L": 0.6266219019889832,
+          "excess": 0.0071125030517578125,
+          "z": -0.8389811515808105
+        },
+        {
+          "morpheme": "-ity",
+          "n_pairs": 10,
+          "observed_L": 0.6809841394424438,
+          "observed_consistency": 0.31901586055755615,
+          "null_L": 0.6870786547660828,
+          "excess": 0.006094515323638916,
+          "z": -0.7962230443954468
+        },
+        {
+          "morpheme": "ob-",
+          "n_pairs": 7,
+          "observed_L": 0.6198300719261169,
+          "observed_consistency": 0.38016992807388306,
+          "null_L": 0.6269123554229736,
+          "excess": 0.0070822834968566895,
+          "z": -0.7736541628837585
+        },
+        {
+          "morpheme": "pur-",
+          "n_pairs": 4,
+          "observed_L": 0.49604445695877075,
+          "observed_consistency": 0.5039555430412292,
+          "null_L": 0.5059641003608704,
+          "excess": 0.00991964340209961,
+          "z": -0.722754716873169
+        },
+        {
+          "morpheme": "-im",
+          "n_pairs": 3,
+          "observed_L": 0.41840922832489014,
+          "observed_consistency": 0.5815907716751099,
+          "null_L": 0.4305434226989746,
+          "excess": 0.012134194374084473,
+          "z": -0.7048827409744263
+        },
+        {
+          "morpheme": "-our",
+          "n_pairs": 3,
+          "observed_L": 0.417662113904953,
+          "observed_consistency": 0.5823378562927246,
+          "null_L": 0.42972925305366516,
+          "excess": 0.012067139148712158,
+          "z": -0.6855643391609192
+        },
+        {
+          "morpheme": "-some",
+          "n_pairs": 5,
+          "observed_L": 0.5500108599662781,
+          "observed_consistency": 0.4499891400337219,
+          "null_L": 0.5581126809120178,
+          "excess": 0.008101820945739746,
+          "z": -0.683457612991333
+        },
+        {
+          "morpheme": "prop-",
+          "n_pairs": 3,
+          "observed_L": 0.4164707660675049,
+          "observed_consistency": 0.5835292339324951,
+          "null_L": 0.42994287610054016,
+          "excess": 0.013472110033035278,
+          "z": -0.676068902015686
+        },
+        {
+          "morpheme": "sub-",
+          "n_pairs": 4,
+          "observed_L": 0.4968397617340088,
+          "observed_consistency": 0.5031602382659912,
+          "null_L": 0.506205141544342,
+          "excess": 0.009365379810333252,
+          "z": -0.6744529008865356
+        },
+        {
+          "morpheme": "-il",
+          "n_pairs": 5,
+          "observed_L": 0.551159143447876,
+          "observed_consistency": 0.448840856552124,
+          "null_L": 0.5590416193008423,
+          "excess": 0.007882475852966309,
+          "z": -0.6564751267433167
+        },
+        {
+          "morpheme": "-gon",
+          "n_pairs": 4,
+          "observed_L": 0.49691593647003174,
+          "observed_consistency": 0.5030840635299683,
+          "null_L": 0.5064266920089722,
+          "excess": 0.00951075553894043,
+          "z": -0.6521449089050293
+        },
+        {
+          "morpheme": "-ous",
+          "n_pairs": 23,
+          "observed_L": 0.7892021536827087,
+          "observed_consistency": 0.21079784631729126,
+          "null_L": 0.7921035289764404,
+          "excess": 0.0029013752937316895,
+          "z": -0.6467154622077942
+        },
+        {
+          "morpheme": "sup-",
+          "n_pairs": 5,
+          "observed_L": 0.5500141382217407,
+          "observed_consistency": 0.4499858617782593,
+          "null_L": 0.5581272840499878,
+          "excess": 0.00811314582824707,
+          "z": -0.6413069367408752
+        },
+        {
+          "morpheme": "uni-",
+          "n_pairs": 3,
+          "observed_L": 0.41927090287208557,
+          "observed_consistency": 0.5807291269302368,
+          "null_L": 0.43082988262176514,
+          "excess": 0.011558979749679565,
+          "z": -0.620359480381012
+        },
+        {
+          "morpheme": "super-",
+          "n_pairs": 3,
+          "observed_L": 0.41940078139305115,
+          "observed_consistency": 0.5805991888046265,
+          "null_L": 0.4298861622810364,
+          "excess": 0.01048538088798523,
+          "z": -0.6135814189910889
+        },
+        {
+          "morpheme": "-able",
+          "n_pairs": 4,
+          "observed_L": 0.498759001493454,
+          "observed_consistency": 0.5012409687042236,
+          "null_L": 0.5070071220397949,
+          "excess": 0.008248120546340942,
+          "z": -0.6025401949882507
+        },
+        {
+          "morpheme": "em-",
+          "n_pairs": 8,
+          "observed_L": 0.6456512808799744,
+          "observed_consistency": 0.35434871912002563,
+          "null_L": 0.6503666639328003,
+          "excess": 0.004715383052825928,
+          "z": -0.6000970005989075
+        },
+        {
+          "morpheme": "-man",
+          "n_pairs": 4,
+          "observed_L": 0.4982199966907501,
+          "observed_consistency": 0.5017800331115723,
+          "null_L": 0.5065709352493286,
+          "excess": 0.008350938558578491,
+          "z": -0.5773336291313171
+        },
+        {
+          "morpheme": "-ier",
+          "n_pairs": 8,
+          "observed_L": 0.6459160447120667,
+          "observed_consistency": 0.35408395528793335,
+          "null_L": 0.6502376794815063,
+          "excess": 0.004321634769439697,
+          "z": -0.5280973315238953
+        },
+        {
+          "morpheme": "-gen",
+          "n_pairs": 3,
+          "observed_L": 0.4225899279117584,
+          "observed_consistency": 0.577410101890564,
+          "null_L": 0.4311423897743225,
+          "excess": 0.008552461862564087,
+          "z": -0.506610095500946
+        },
+        {
+          "morpheme": "-mer",
+          "n_pairs": 3,
+          "observed_L": 0.4228748381137848,
+          "observed_consistency": 0.5771251916885376,
+          "null_L": 0.4305444359779358,
+          "excess": 0.007669597864151001,
+          "z": -0.49437370896339417
+        },
+        {
+          "morpheme": "-ster",
+          "n_pairs": 4,
+          "observed_L": 0.4993843734264374,
+          "observed_consistency": 0.5006155967712402,
+          "null_L": 0.5059127807617188,
+          "excess": 0.006528407335281372,
+          "z": -0.4678393006324768
+        },
+        {
+          "morpheme": "self-",
+          "n_pairs": 3,
+          "observed_L": 0.4211929142475128,
+          "observed_consistency": 0.5788071155548096,
+          "null_L": 0.42878973484039307,
+          "excess": 0.007596820592880249,
+          "z": -0.4510921835899353
+        },
+        {
+          "morpheme": "-ule",
+          "n_pairs": 3,
+          "observed_L": 0.4225258529186249,
+          "observed_consistency": 0.5774741172790527,
+          "null_L": 0.42965131998062134,
+          "excess": 0.00712546706199646,
+          "z": -0.4459770917892456
+        },
+        {
+          "morpheme": "sur-",
+          "n_pairs": 3,
+          "observed_L": 0.42368102073669434,
+          "observed_consistency": 0.5763189792633057,
+          "null_L": 0.430336058139801,
+          "excess": 0.0066550374031066895,
+          "z": -0.4100399315357208
+        },
+        {
+          "morpheme": "-in",
+          "n_pairs": 9,
+          "observed_L": 0.6674052476882935,
+          "observed_consistency": 0.33259475231170654,
+          "null_L": 0.6704834699630737,
+          "excess": 0.0030782222747802734,
+          "z": -0.4032822251319885
+        },
+        {
+          "morpheme": "mis-",
+          "n_pairs": 13,
+          "observed_L": 0.7231823801994324,
+          "observed_consistency": 0.2768176198005676,
+          "null_L": 0.7254683971405029,
+          "excess": 0.0022860169410705566,
+          "z": -0.38738811016082764
+        },
+        {
+          "morpheme": "-less",
+          "n_pairs": 5,
+          "observed_L": 0.5538536310195923,
+          "observed_consistency": 0.4461463689804077,
+          "null_L": 0.558148205280304,
+          "excess": 0.00429457426071167,
+          "z": -0.36307111382484436
+        },
+        {
+          "morpheme": "-ant",
+          "n_pairs": 4,
+          "observed_L": 0.5014609694480896,
+          "observed_consistency": 0.4985390305519104,
+          "null_L": 0.5065236687660217,
+          "excess": 0.005062699317932129,
+          "z": -0.33829712867736816
+        },
+        {
+          "morpheme": "-ome",
+          "n_pairs": 9,
+          "observed_L": 0.6684040427207947,
+          "observed_consistency": 0.3315959572792053,
+          "null_L": 0.6703006029129028,
+          "excess": 0.0018965601921081543,
+          "z": -0.22874239087104797
+        },
+        {
+          "morpheme": "pre-",
+          "n_pairs": 8,
+          "observed_L": 0.6491015553474426,
+          "observed_consistency": 0.3508984446525574,
+          "null_L": 0.6506924033164978,
+          "excess": 0.0015908479690551758,
+          "z": -0.19381654262542725
+        },
+        {
+          "morpheme": "-ics",
+          "n_pairs": 5,
+          "observed_L": 0.5568360090255737,
+          "observed_consistency": 0.44316399097442627,
+          "null_L": 0.5589592456817627,
+          "excess": 0.002123236656188965,
+          "z": -0.18283818662166595
+        },
+        {
+          "morpheme": "-eth",
+          "n_pairs": 5,
+          "observed_L": 0.5564694404602051,
+          "observed_consistency": 0.4435305595397949,
+          "null_L": 0.5585881471633911,
+          "excess": 0.002118706703186035,
+          "z": -0.1758916676044464
+        },
+        {
+          "morpheme": "-ic",
+          "n_pairs": 7,
+          "observed_L": 0.6252718567848206,
+          "observed_consistency": 0.37472814321517944,
+          "null_L": 0.6267333030700684,
+          "excess": 0.0014614462852478027,
+          "z": -0.16026724874973297
+        },
+        {
+          "morpheme": "-ile",
+          "n_pairs": 3,
+          "observed_L": 0.428356409072876,
+          "observed_consistency": 0.571643590927124,
+          "null_L": 0.4299392104148865,
+          "excess": 0.001582801342010498,
+          "z": -0.09494619816541672
+        },
+        {
+          "morpheme": "-or",
+          "n_pairs": 11,
+          "observed_L": 0.7011153697967529,
+          "observed_consistency": 0.29888463020324707,
+          "null_L": 0.7016305923461914,
+          "excess": 0.0005152225494384766,
+          "z": -0.07954879105091095
+        },
+        {
+          "morpheme": "-ment",
+          "n_pairs": 10,
+          "observed_L": 0.6869758367538452,
+          "observed_consistency": 0.3130241632461548,
+          "null_L": 0.687391996383667,
+          "excess": 0.00041615962982177734,
+          "z": -0.055758289992809296
+        },
+        {
+          "morpheme": "-ane",
+          "n_pairs": 4,
+          "observed_L": 0.5053625702857971,
+          "observed_consistency": 0.4946374297142029,
+          "null_L": 0.5061331391334534,
+          "excess": 0.00077056884765625,
+          "z": -0.05157298222184181
+        },
+        {
+          "morpheme": "con-",
+          "n_pairs": 23,
+          "observed_L": 0.7919447422027588,
+          "observed_consistency": 0.2080552577972412,
+          "null_L": 0.7919318675994873,
+          "excess": -1.2874603271484375e-05,
+          "z": 0.0029818869661539793
+        },
+        {
+          "morpheme": "mid-",
+          "n_pairs": 4,
+          "observed_L": 0.5061508417129517,
+          "observed_consistency": 0.49384915828704834,
+          "null_L": 0.5055476427078247,
+          "excess": -0.0006031990051269531,
+          "z": 0.04173678159713745
+        },
+        {
+          "morpheme": "un-",
+          "n_pairs": 13,
+          "observed_L": 0.7260286808013916,
+          "observed_consistency": 0.2739713191986084,
+          "null_L": 0.7251070737838745,
+          "excess": -0.0009216070175170898,
+          "z": 0.14426642656326294
+        },
+        {
+          "morpheme": "-ice",
+          "n_pairs": 4,
+          "observed_L": 0.5100926160812378,
+          "observed_consistency": 0.4899073839187622,
+          "null_L": 0.5072619915008545,
+          "excess": -0.0028306245803833008,
+          "z": 0.17771482467651367
+        },
+        {
+          "morpheme": "-ence",
+          "n_pairs": 7,
+          "observed_L": 0.6283808946609497,
+          "observed_consistency": 0.3716191053390503,
+          "null_L": 0.6265113353729248,
+          "excess": -0.0018695592880249023,
+          "z": 0.22201135754585266
+        },
+        {
+          "morpheme": "per-",
+          "n_pairs": 9,
+          "observed_L": 0.6725178956985474,
+          "observed_consistency": 0.32748210430145264,
+          "null_L": 0.670252799987793,
+          "excess": -0.0022650957107543945,
+          "z": 0.28393593430519104
+        },
+        {
+          "morpheme": "-ery",
+          "n_pairs": 12,
+          "observed_L": 0.7171069979667664,
+          "observed_consistency": 0.28289300203323364,
+          "null_L": 0.7144474387168884,
+          "excess": -0.0026595592498779297,
+          "z": 0.41801244020462036
+        },
+        {
+          "morpheme": "-ist",
+          "n_pairs": 8,
+          "observed_L": 0.6572040915489197,
+          "observed_consistency": 0.3427959084510803,
+          "null_L": 0.6505894660949707,
+          "excess": -0.006614625453948975,
+          "z": 0.7498944997787476
+        },
+        {
+          "morpheme": "mon-",
+          "n_pairs": 4,
+          "observed_L": 0.5187692642211914,
+          "observed_consistency": 0.4812307357788086,
+          "null_L": 0.5063111186027527,
+          "excess": -0.01245814561843872,
+          "z": 0.9200254678726196
+        },
+        {
+          "morpheme": "-ade",
+          "n_pairs": 4,
+          "observed_L": 0.5387368202209473,
+          "observed_consistency": 0.46126317977905273,
+          "null_L": 0.5060916543006897,
+          "excess": -0.03264516592025757,
+          "z": 2.1714251041412354
+        }
+      ]
+    },
+    "excess_delta": 0.0032239556312561035,
+    "mistral_excess_delta_for_comparison": 0.0707,
+    "treated_control": {
+      "n_treated": 1890,
+      "n_control": 1890,
+      "wake_rows": 44447,
+      "treated_share": 0.042522554953090194,
+      "subsets": [
+        {
+          "name": "treated (LM+aux)",
+          "n": 1890,
+          "iso_pre": 0.999967098236084,
+          "iso_post": 0.9999671578407288,
+          "iso_delta": 5.960464477539063e-08,
+          "drift_cos": 0.9998798966407776,
+          "drift_l2": 0.017636222764849663
+        },
+        {
+          "name": "control (LM only)",
+          "n": 1890,
+          "iso_pre": 0.9999591708183289,
+          "iso_post": 0.9999590516090393,
+          "iso_delta": -1.1920928955078125e-07,
+          "drift_cos": 0.9998267889022827,
+          "drift_l2": 0.02422880195081234
+        }
+      ],
+      "did_isotropy": 1.7881393432617188e-07,
+      "did_drift_cos": 5.310773849487305e-05
+    }
+  },
+  "mask_check": {
+    "base_row_max_abs_delta": 0.0,
+    "clean": true
+  },
+  "morpheme_stats": {
+    "source": "wake_embedding_groups.jsonl",
+    "num_groups": 95,
+    "total_pairs": 908,
+    "wake_tokens_with_morphemes": 705,
+    "frozen_pairs_dropped": 4033
+  },
+  "device_stats": {
+    "source": "device_groups.jsonl",
+    "num_groups": 5,
+    "total_words": 2123,
+    "groups": {
+      "nonce": 757,
+      "malapropism": 690,
+      "portmanteau": 465,
+      "foreign": 150,
+      "pun": 61
+    }
+  },
+  "norms": {
+    "global": {
+      "mean": 1.4344873428344727,
+      "std": 0.2768440246582031,
+      "min": 0.0,
+      "max": 1.698153018951416
+    },
+    "base": {
+      "mean": 1.1092230081558228,
+      "std": 0.027483878657221794
+    },
+    "new": {
+      "mean": 1.6691325902938843,
+      "std": 0.0027273623272776604
+    },
+    "welch_t": {
+      "t": -3635.003313547232,
+      "p": 0.0
+    },
+    "mann_whitney_u": {
+      "U": 1075856.0,
+      "p": 0.0
+    },
+    "cohens_d": -28.669952392578125
+  },
+  "isotropy": {
+    "all": {
+      "score": 0.9974565505981445,
+      "mean_cos": 3.1008126825327054e-05,
+      "n": 5000
+    },
+    "base": {
+      "score": 0.9983150362968445,
+      "mean_cos": -3.2452640880364925e-05,
+      "n": 5000
+    },
+    "new": {
+      "score": 0.998319149017334,
+      "mean_cos": -2.3433372916770168e-05,
+      "n": 5000
+    }
+  },
+  "pairwise_cosine": {
+    "base_base": {
+      "mean": 4.2915387894026935e-05,
+      "std": 0.018827276304364204
+    },
+    "new_new": {
+      "mean": 0.002578835701569915,
+      "std": 0.01884438656270504
+    },
+    "base_new": {
+      "mean": 2.0296297407185193e-06,
+      "std": 0.018050169572234154
+    },
+    "ks_test_bb_vs_nn": {
+      "D": 0.056196098049024534,
+      "p": 0.0
+    }
+  },
+  "intrinsic_dim": {
+    "n_components_ceiling": 100,
+    "base_90pct": 101,
+    "base_95pct": 101,
+    "new_90pct": 101,
+    "new_95pct": 101,
+    "new_90pct_at_ceiling": true,
+    "base_top1_var": 0.0005373775493353605,
+    "new_top1_var": 0.0007327128550969064
+  },
+  "morpheme_direction_analysis": {
+    "top_5_consistent": [
+      {
+        "morpheme": "dif-",
+        "mean_cosine": 0.65625,
+        "n_pairs": 4
+      },
+      {
+        "morpheme": "-s'",
+        "mean_cosine": 0.59375,
+        "n_pairs": 4
+      },
+      {
+        "morpheme": "-end",
+        "mean_cosine": 0.58984375,
+        "n_pairs": 3
+      },
+      {
+        "morpheme": "-id",
+        "mean_cosine": 0.5859375,
+        "n_pairs": 3
+      },
+      {
+        "morpheme": "-ial",
+        "mean_cosine": 0.5859375,
+        "n_pairs": 3
+      }
+    ],
+    "bottom_5_consistent": [
+      {
+        "morpheme": "de-",
+        "mean_cosine": 0.205078125,
+        "n_pairs": 29
+      },
+      {
+        "morpheme": "-ess",
+        "mean_cosine": 0.19921875,
+        "n_pairs": 29
+      },
+      {
+        "morpheme": "in-",
+        "mean_cosine": 0.1982421875,
+        "n_pairs": 27
+      },
+      {
+        "morpheme": "be-",
+        "mean_cosine": 0.1728515625,
+        "n_pairs": 39
+      },
+      {
+        "morpheme": "re-",
+        "mean_cosine": 0.1611328125,
+        "n_pairs": 43
+      }
+    ]
+  },
+  "drift": {
+    "base_cosine_mean": 0.9999688267707825,
+    "base_cosine_std": 0.0055845011956989765,
+    "base_l2_mean": 0.0,
+    "wake_cosine_mean": 0.9998214244842529,
+    "wake_cosine_std": 0.0002339478669455275,
+    "wake_l2_mean": 0.024532467126846313
+  },
+  "loss_components": {
+    "lm_first": 8.01301383972168,
+    "lm_last": 7.6246724128723145,
+    "morph_first": 0.6924477219581604,
+    "morph_last": 0.6892249584197998,
+    "device_first": 0.20690591633319855,
+    "device_last": 0.19449931383132935,
+    "p2_best_val_lm_for_reference": 8.346755,
+    "mistral_p3_morph_trajectory": [
+      0.67,
+      0.5811
+    ],
+    "lineup_device_band": [
+      0.17,
+      0.22
+    ]
+  }
+}
