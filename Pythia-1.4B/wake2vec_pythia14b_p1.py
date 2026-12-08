@@ -751,3 +751,140 @@ print(f"  FullCheckpoint     every {SAVE_STEPS} steps, adapter + Wake rows")
 print(f"  SentryMirror       mirror to Drive, pruned")
 print(f"  retention          keep every {KEEP_EVERY}th + last {KEEP_RECENT}")
 print("  LossMonitor, StepTimer")
+
+"""## trainer + train"""
+
+from transformers import TrainingArguments, Trainer
+
+
+class EmbOnlyTrainer(Trainer):
+    def create_optimizer(self):
+        from torch.optim import AdamW
+        if getattr(self, "optimizer", None) is None:
+            self.optimizer = AdamW(
+                [{"params": [wte.weight], "lr": LR, "weight_decay": 0.0}],
+                betas=(0.9, 0.999), eps=1e-8,
+            )
+        return self.optimizer
+
+    def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
+        res = super().compute_loss(model, inputs, return_outputs=True, **kwargs)
+        loss, outputs = res if isinstance(res, tuple) else (res, None)
+        if torch.isnan(loss) or torch.isinf(loss):
+            raise RuntimeError("NaN/Inf loss")
+        if model.training:
+            _d = loss.detach().float()
+            if _LOSS_ACC["sum"] is None:
+                _LOSS_ACC["sum"] = torch.zeros((), device=_d.device,
+                                               dtype=torch.float32)
+            _LOSS_ACC["sum"] += _d
+            _LOSS_ACC["n"] += 1
+        return (loss, outputs) if return_outputs else loss
+
+    def _save(self, output_dir=None, state_dict=None):
+        output_dir = output_dir if output_dir is not None else self.args.output_dir
+        os.makedirs(output_dir, exist_ok=True)
+        self.model.save_pretrained(output_dir, save_embedding_layers=False)
+        if self.processing_class is not None:
+            self.processing_class.save_pretrained(output_dir)
+        torch.save(self.args, os.path.join(output_dir, "training_args.bin"))
+
+
+args = TrainingArguments(
+    output_dir=str(LOCAL_RUN),
+    max_steps=MAX_STEPS,
+    per_device_train_batch_size=BATCH_SIZE,
+    per_device_eval_batch_size=BATCH_SIZE,
+    gradient_accumulation_steps=GRAD_ACCUM,
+    learning_rate=LR,
+    warmup_steps=WARMUP_STEPS,
+    lr_scheduler_type="cosine",
+    weight_decay=WEIGHT_DECAY,
+    fp16=not USE_BF16,
+    bf16=USE_BF16,
+    logging_steps=LOG_STEPS,
+    save_steps=SAVE_STEPS,
+    save_total_limit=6,
+    eval_strategy="steps",
+    eval_steps=EVAL_STEPS,
+    report_to="none",
+    dataloader_pin_memory=False,
+    gradient_checkpointing=False,   
+    max_grad_norm=1.0,
+)
+
+trainer = EmbOnlyTrainer(
+    model=model,
+    args=args,
+    train_dataset=train_ds,
+    eval_dataset=val_ds,
+    processing_class=tok,
+    data_collator=None,
+    callbacks=[EmbeddingSnapshot(), FullCheckpoint(), SentryMirror(),
+               LossMonitor(), LossRecorder(), StepTimer()],
+)
+
+print("WAKE2VEC P1: PYTHIA-1.4B, EMBEDDING-ONLY")
+print(f"  train {len(train_ds)} | val {len(val_ds)} | steps {MAX_STEPS}")
+print(f"  effective batch {BATCH_SIZE * GRAD_ACCUM}")
+print(f"  Wake rows {VOCAB_BEFORE}..{TOTAL_VOCAB - 1} ({num_added} tokens)")
+print("=" * 64)
+
+t0 = time.time()
+if RESUME_FROM is not None:
+    local_ckpt = LOCAL_RUN / RESUME_FROM.name
+    if not local_ckpt.exists():
+        shutil.copytree(RESUME_FROM, local_ckpt)
+
+    _rowfile = None
+    for cand in (RESUME_FROM / "wake_rows.pt", local_ckpt / "wake_rows.pt",
+                 RESUME_FROM / "embeddings.pt"):
+        if cand.exists():
+            _rowfile = cand
+            break
+    if _rowfile is None:
+        raise RuntimeError(
+            f"No wake_rows.pt (or embeddings.pt) in {RESUME_FROM}."
+        )
+
+    _rows, _s, _e = load_wake_rows(_rowfile)
+    _pre_norm = wte.weight[VOCAB_BEFORE:TOTAL_VOCAB].detach().float().norm().item()
+    with torch.no_grad():
+        wte.weight.data[VOCAB_BEFORE:TOTAL_VOCAB] = _rows.to(
+            wte.weight.device, dtype=wte.weight.dtype)
+    _post_norm = wte.weight[VOCAB_BEFORE:TOTAL_VOCAB].detach().float().norm().item()
+    print(f"[RESUME] wake rows restored from {_rowfile}")
+    print(f"[RESUME]   Wake block Frobenius norm {_pre_norm:.4f} -> "
+          f"{_post_norm:.4f}")
+    if abs(_post_norm - _pre_norm) < 1e-6:
+        raise RuntimeError(
+            "restoring the Wake rows changed nothing. Either the file holds "
+            "the step-0 init or the write did not land."
+        )
+    if TIE_OUTPUT_HEAD:
+        assert model.get_output_embeddings().weight is wte.weight, \
+            "the tie was lost before resume; embed_out is a separate tensor"
+    print(f"[RESUME] resuming from {RESUME_FROM.name}")
+    trainer.train(resume_from_checkpoint=str(local_ckpt))
+else:
+    trainer.train()
+elapsed = (time.time() - t0) / 60
+print(f"\nTRAINING COMPLETE ({elapsed:.1f} min)")
+
+# final save
+final_dir = RUN_DIR / "final"
+final_dir.mkdir(exist_ok=True)
+model.save_pretrained(str(final_dir), save_embedding_layers=False)
+tok.save_pretrained(str(final_dir))
+
+final_emb = wte.weight.detach().float().cpu().clone()   # fp32 
+torch.save(final_emb, final_dir / "embeddings.pt")
+save_wake_rows(final_dir / "wake_rows.pt", MAX_STEPS)
+(final_dir / "vocab_boundary.json").write_text(json.dumps(_meta, indent=2))
+
+print(f"Saved to {final_dir}")
+print(f"  embeddings.pt   full fp32 matrix {tuple(final_emb.shape)}")
+print(f"  wake_rows.pt    Wake block only")
+print(f"  adapter saved WITHOUT the embedding layer, deliberately.")
+print()
+print("  >> P2 MUST: resize the tokenizer the same way.")
