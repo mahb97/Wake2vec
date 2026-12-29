@@ -87,4 +87,87 @@ drive.mount("/content/drive")
 from huggingface_hub import login
 login()
 
-# config
+"""## Config"""
+
+import json, time, shutil, math, hashlib
+from pathlib import Path
+
+# Model 
+MODEL_NAME = "EleutherAI/pythia-1.4b"
+
+# P1 source 
+P1_RUN = Path("/content/drive/MyDrive/wake2vec_pythia14b_p1")
+P1_STEP = 800
+
+# Data
+FW_TEXT = "/content/FW_TEXT.txt"
+WAKE_LEXICON = "/content/wake_lexicon.txt"
+
+# Outputs
+RUN_DIR = Path("/content/drive/MyDrive/wake2vec_pythia14b_p2_lora")
+LOCAL_RUN = Path("/content/runs/wake2vec_pythia14b_p2_lora")
+SENTRY = RUN_DIR / "sentry_backups"
+FULL_CHECKPOINTS = RUN_DIR / "full_checkpoints"
+TRAINER_STATES = RUN_DIR / "trainer_states"
+
+for d in [RUN_DIR, LOCAL_RUN, SENTRY, FULL_CHECKPOINTS, TRAINER_STATES]:
+    d.mkdir(parents=True, exist_ok=True)
+
+# training hyperparams 
+MAX_STEPS = 3000
+LR = 2e-5                  
+WARMUP_RATIO = 0.10
+WEIGHT_DECAY = 0.01
+BATCH_SIZE = 1
+GRAD_ACCUM = 16             # effective batch 16
+SEQ_LEN = 512              
+SAVE_STEPS = 50             
+LOG_STEPS = 50            
+EVAL_STEPS = 100            
+USE_BF16 = True            
+GRAD_CKPT = True          
+
+# architecture handling 
+TIE_OUTPUT_HEAD = True      
+LORA_TARGETS = ["query_key_value", "dense_h_to_4h", "dense_4h_to_h"]
+LORA_RANK = 8
+LORA_ALPHA = 16
+LORA_DROPOUT = 0.1
+EXPECTED_MODULES_PER_TARGET = 24       # one per layer
+EXPECTED_TRAINABLE_SCALARS = 5_505_024
+SAVE_TOTAL_LIMIT = None
+
+# resume 
+RESUME_FROM = None
+# RESUME_FROM = SENTRY / "checkpoint-200"
+
+# expected boundary values
+EXPECTED_VOCAB_BEFORE = 50277
+EXPECTED_TOTAL_VOCAB = 94669
+EXPECTED_NUM_ADDED = 44392
+EXPECTED_HIDDEN = 2048
+EXPECTED_MATRIX_ROWS_BEFORE = 50304
+
+IS_RESUME = RESUME_FROM is not None
+
+print("WAKE2VEC P2: PYTHIA-1.4B LoRA CONFIG")
+print(f"  Model:            {MODEL_NAME}")
+print(f"  P1 run:           {P1_RUN}")
+print(f"  P1 step:          {P1_STEP if P1_STEP is not None else 'final'}")
+print(f"  Output:           {RUN_DIR}")
+print(f"  Steps:            {MAX_STEPS} | LR {LR} | warmup {int(MAX_STEPS * WARMUP_RATIO)}")
+print(f"  Batch:            {BATCH_SIZE} x {GRAD_ACCUM} = {BATCH_SIZE * GRAD_ACCUM}")
+print(f"  Seq len:          {SEQ_LEN}")
+print(f"  Save / eval:      every {SAVE_STEPS} / {EVAL_STEPS} steps (fresh-run values)")
+print(f"  Retention:        NONE, every checkpoint kept")
+print(f"  LoRA:             r={LORA_RANK} alpha={LORA_ALPHA} targets={LORA_TARGETS}")
+print(f"  Tie output head:  {TIE_OUTPUT_HEAD} (must match P1)")
+print(f"  Embeddings:       FROZEN, loaded from P1, written once")
+print(f"  Resume:           {RESUME_FROM}")
+
+# validate resume source
+if IS_RESUME and not Path(RESUME_FROM).is_dir():
+    raise FileNotFoundError(
+        f"RESUME_FROM is set but does not exist: {RESUME_FROM}. Refusing to "
+        f"start fresh training under a resume configuration. Set "
+        f"RESUME_FROM = None for a deliberate fresh run.")
